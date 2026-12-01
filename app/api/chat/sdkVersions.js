@@ -1,37 +1,6 @@
-import fs from "node:fs"
-import path from "node:path"
+import bundled from "./bundledNativeModules.json"
 
 export const SDK = "57"
-
-const TEMPLATE_DIR = path.resolve(
-    process.env.TEMPLATE_DIR || path.join(process.cwd(), "sandbox", "expo-template")
-)
-
-const readJson = (file) => {
-    try {
-        return JSON.parse(fs.readFileSync(file, "utf8"))
-    } catch {
-        return null
-    }
-}
-
-const BUNDLED_CANDIDATES = [
-    process.env.BUNDLED_MODULES_PATH,
-    path.join(process.cwd(), "data", "bundledNativeModules.json"),
-    path.join(TEMPLATE_DIR, "node_modules", "expo", "bundledNativeModules.json"),
-].filter(Boolean)
-
-let bundled = {}
-for (const candidate of BUNDLED_CANDIDATES) {
-    const json = readJson(candidate)
-    if (json && Object.keys(json).length > 0) {
-        bundled = json
-        break
-    }
-}
-
-const templatePkg = readJson(path.join(TEMPLATE_DIR, "package.json")) || {}
-const templateDeps = { ...(templatePkg.dependencies || {}), ...(templatePkg.devDependencies || {}) }
 
 const MANUAL = {
     "@react-navigation/native": "^7.1.0",
@@ -62,7 +31,7 @@ const EXPO_NAMES = [
     "@expo/vector-icons",
 ]
 
-const versionFor = (name) => bundled[name] ?? templateDeps[name] ?? null
+const versionFor = (name) => bundled[name] ?? null
 
 export const EXPO_VERSIONS = Object.fromEntries(
     EXPO_NAMES.map((n) => [n, versionFor(n)]).filter(([, v]) => v)
@@ -74,7 +43,6 @@ const ALWAYS = ["expo", "react", "react-dom", "react-native", "react-native-web"
 
 const missing = EXPO_NAMES.filter((n) => !ALL[n])
 if (missing.length > 0) console.log("sdkVersions: no version found for", missing.join(", "))
-if (Object.keys(bundled).length === 0) console.log("sdkVersions: bundledNativeModules.json not found, tried", BUNDLED_CANDIDATES.join(", "))
 
 const VALID_NAME = /^(?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/
 
