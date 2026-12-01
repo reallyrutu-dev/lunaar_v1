@@ -3,7 +3,7 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const BACKEND_URL = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "").replace(/\/+$/, "");
+const BACKEND_URL = (process.env.BACKEND_URL || "").replace(/\/+$/, "");
 
 const nextConfig = {
   allowedDevOrigins: ['*.ngrok-free.app', '*.ngrok-free.dev'],
