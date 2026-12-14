@@ -213,7 +213,7 @@ function BlackHole({ centerY = 0.2, centerYMobile = 0.17 }) {
 
 const NAV_LINKS = [
     { label: "Docs", href: "/docs" },
-    { label: "Pricing", href: "/pricing" },
+    { label: "Pricing", href: "/subscription" },
     { label: "Terms & Conditions", href: "/terms" },
     { label: "Privacy", href: "/privacy" },
 ]
